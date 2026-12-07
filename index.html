@@ -657,14 +657,14 @@
     .author-info strong { display: block; font-size: 13px; color: var(--primary); font-weight: 600; }
     .author-info span { font-size: 12px; color: var(--text-light); }
 
-    /* ========== FEEDBACK (WHATSAPP) ========== */
+    /* ========== FEEDBACK ========== */
     .feedback { background: var(--bg); }
 
     .feedback-layout {
       display: grid;
-      grid-template-columns: 1fr;
-      max-width: 520px;
-      margin: 0 auto;
+      grid-template-columns: 380px 1fr;
+      gap: 32px;
+      align-items: start;
     }
 
     .feedback-form-card {
@@ -672,6 +672,8 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 28px 24px;
+      position: sticky;
+      top: 90px;
     }
 
     .feedback-form-card h3 {
@@ -802,6 +804,70 @@
 
     .btn-whatsapp-feedback:hover { background: var(--whatsapp-dark); }
     .btn-whatsapp-feedback:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* ========== FEEDBACK PUBLICADO ========== */
+    .feedback-feed h3 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .fb-feed-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .fb-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .fb-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+    .fb-card-img {
+      height: 160px;
+      background-size: cover;
+      background-position: center;
+      background-color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .fb-card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+
+    .fb-card-stars { color: var(--accent); font-size: 13px; letter-spacing: 2px; margin-bottom: 8px; }
+
+    .fb-card-body p {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.6;
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .fb-card-author { display: flex; align-items: center; gap: 10px; }
+
+    .fb-card-author .avatar {
+      width: 34px;
+      height: 34px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .fb-card-author strong { display: block; font-size: 12.5px; color: var(--primary); font-weight: 600; }
+    .fb-card-author span { font-size: 11px; color: var(--text-light); }
 
     /* ========== PARCEIROS ========== */
     .parceiros { background: var(--white); }
@@ -1444,6 +1510,9 @@
       .lightbox-close { top: 10px; right: 10px; }
       .lightbox-counter { top: 10px; left: 10px; }
       .lightbox-img { max-height: 75vh; }
+
+      .feedback-layout { grid-template-columns: 1fr; }
+      .feedback-form-card { position: static; }
     }
 
     @media (max-width: 640px) {
@@ -1616,7 +1685,7 @@
     </div>
   </section>
 
-  <!-- ========== FEEDBACK (WHATSAPP) ========== -->
+  <!-- ========== FEEDBACK ========== -->
   <section class="section feedback" id="feedback">
     <div class="container">
       <div class="section-head">
@@ -1626,6 +1695,7 @@
       </div>
 
       <div class="feedback-layout">
+        <!-- Formulário -->
         <div class="feedback-form-card">
           <h3>Deixe seu feedback</h3>
           <form id="feedbackForm">
@@ -1678,6 +1748,17 @@
               <i class="fab fa-whatsapp"></i> Enviar feedback pelo WhatsApp
             </button>
           </form>
+        </div>
+
+        <!-- Feedbacks publicados (vindos do banco) -->
+        <div class="feedback-feed">
+          <h3>O que nossos passageiros compartilham</h3>
+          <div id="fbFeed" class="fb-feed-grid">
+            <div class="empty-cards">
+              <i class="fas fa-spinner fa-spin"></i>
+              Carregando feedbacks...
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -1893,6 +1974,19 @@
         <img class="lightbox-img" id="lightboxDestinoImg" src="" alt="Imagem do destino">
       </div>
       <div class="lightbox-caption" id="lightboxDestinoCaption"></div>
+    </div>
+  </div>
+
+  <!-- ========== LIGHTBOX DE FEEDBACK ========== -->
+  <div class="lightbox" id="lightboxFeedback">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightboxFeedbackClose" aria-label="Fechar">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="lightbox-img-wrapper">
+        <img class="lightbox-img" id="lightboxFeedbackImg" src="" alt="Foto do feedback">
+      </div>
+      <div class="lightbox-caption" id="lightboxFeedbackCaption"></div>
     </div>
   </div>
 
@@ -2797,9 +2891,109 @@
     });
 
     /* ============================================================
+       FEEDBACKS PUBLICADOS (vindos do banco)
+    ============================================================ */
+    const fbFeed = document.getElementById('fbFeed');
+
+    async function carregarFeedbacksPublicados() {
+      try {
+        const { data, error } = await supabaseClient
+          .from('feedbacks')
+          .select('*')
+          .order('criado_em', { ascending: false })
+          .limit(12);
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+          fbFeed.innerHTML = `
+            <div class="empty-cards" style="grid-column:1/-1;">
+              <i class="fas fa-comments"></i>
+              Nenhum feedback publicado ainda.
+            </div>`;
+          return;
+        }
+
+        fbFeed.innerHTML = data.map(f => {
+          const iniciais = (f.nome || '?')
+            .split(' ')
+            .filter(Boolean)
+            .slice(0, 2)
+            .map(n => n[0].toUpperCase())
+            .join('');
+          const nota = f.nota || 5;
+          const estrelas = '★'.repeat(nota) + '☆'.repeat(5 - nota);
+          const fotoUrl = f.foto_url || '';
+          const imgStyle = fotoUrl ? `style="background-image:url('${fotoUrl}');"` : 'style="background:linear-gradient(135deg,#0b2e4b,#e67e22);"';
+
+          return `
+            <div class="fb-card">
+              <div class="fb-card-img" ${imgStyle}
+                   ${fotoUrl ? `data-fb-img="${fotoUrl}" data-fb-nome="${f.nome}" data-fb-local="${f.local || ''}"` : ''}></div>
+              <div class="fb-card-body">
+                <div class="fb-card-stars">${estrelas}</div>
+                <p>${f.mensagem || ''}</p>
+                <div class="fb-card-author">
+                  <div class="avatar">${iniciais}</div>
+                  <div>
+                    <strong>${f.nome}</strong>
+                    <span>${f.local || 'MS Turismo'}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+      } catch (err) {
+        console.error('Erro ao carregar feedbacks:', err);
+        fbFeed.innerHTML = `
+          <div class="empty-cards" style="grid-column:1/-1;">
+            <i class="fas fa-exclamation-triangle"></i>
+            Não foi possível carregar os feedbacks.
+          </div>`;
+      }
+    }
+
+    /* Lightbox da foto do feedback */
+    const lightboxFeedback = document.getElementById('lightboxFeedback');
+    const lightboxFeedbackImg = document.getElementById('lightboxFeedbackImg');
+    const lightboxFeedbackCaption = document.getElementById('lightboxFeedbackCaption');
+    const lightboxFeedbackClose = document.getElementById('lightboxFeedbackClose');
+
+    document.addEventListener('click', (e) => {
+      const cardImg = e.target.closest('.fb-card-img');
+      if (cardImg && cardImg.dataset.fbImg) {
+        lightboxFeedbackImg.src = cardImg.dataset.fbImg;
+        lightboxFeedbackCaption.innerHTML =
+          `${cardImg.dataset.fbNome}<small>${cardImg.dataset.fbLocal || ''}</small>`;
+        lightboxFeedback.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    lightboxFeedbackClose.addEventListener('click', () => {
+      lightboxFeedback.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+    lightboxFeedback.addEventListener('click', (e) => {
+      if (e.target === lightboxFeedback) {
+        lightboxFeedback.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightboxFeedback.classList.contains('active')) {
+        lightboxFeedback.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+
+    /* ============================================================
        INICIALIZAÇÃO
     ============================================================ */
     carregarDestinos();
+    carregarFeedbacksPublicados();
   </script>
 </body>
 </html>
