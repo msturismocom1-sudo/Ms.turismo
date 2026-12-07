@@ -657,8 +657,154 @@
     .author-info strong { display: block; font-size: 13px; color: var(--primary); font-weight: 600; }
     .author-info span { font-size: 12px; color: var(--text-light); }
 
+    /* ========== FEEDBACK (WHATSAPP) ========== */
+    .feedback { background: var(--bg); }
+
+    .feedback-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .feedback-form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+
+    .feedback-form-card h3 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .form-group { margin-bottom: 14px; }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      background: var(--white);
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.12);
+    }
+
+    .char-count {
+      display: block;
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .file-upload {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border: 1.5px dashed var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-size: 13px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .file-upload:hover { border-color: var(--accent); background: #fef9f3; }
+    .file-upload i { font-size: 18px; color: var(--accent); }
+    .file-upload input { display: none; }
+
+    .foto-preview {
+      position: relative;
+      margin-top: 10px;
+      width: 100%;
+      max-width: 200px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .foto-preview img { width: 100%; height: 120px; object-fit: cover; display: block; }
+
+    .btn-remove-foto {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.6);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-remove-foto:hover { background: var(--error); }
+
+    .star-rating {
+      display: flex;
+      gap: 6px;
+      font-size: 22px;
+      color: #d1d5db;
+    }
+
+    .star-rating i { cursor: pointer; transition: color 0.15s, transform 0.15s; }
+    .star-rating i:hover { transform: scale(1.15); }
+    .star-rating i.active { color: var(--accent); }
+
+    .btn-whatsapp-feedback {
+      width: 100%;
+      padding: 13px;
+      font-size: 14px;
+      border-radius: 8px;
+      margin-top: 6px;
+      background: var(--whatsapp);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-whatsapp-feedback:hover { background: var(--whatsapp-dark); }
+    .btn-whatsapp-feedback:disabled { opacity: 0.6; cursor: not-allowed; }
+
     /* ========== PARCEIROS ========== */
-    .parceiros { background: var(--bg); }
+    .parceiros { background: var(--white); }
 
     .parceiros-grid {
       display: grid;
@@ -667,7 +813,7 @@
     }
 
     .parceiro-card {
-      background: var(--white);
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 32px 24px;
@@ -1001,40 +1147,7 @@
     /* ===== RESUMO / PAGAMENTO ===== */
     .modal-form h4 { font-size: 15px; color: var(--primary); margin-bottom: 16px; font-weight: 600; }
 
-    .form-group { margin-bottom: 14px; }
-
-    .form-group label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: var(--primary);
-      margin-bottom: 5px;
-    }
-
-    .form-group input,
-    .form-group select {
-      width: 100%;
-      padding: 10px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      background: var(--white);
-      color: var(--text);
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.12);
-    }
-
-    /* Campo de documento (CPF/RG) */
-    #documento {
-      text-transform: uppercase;
-    }
+    #documento { text-transform: uppercase; }
 
     .modal-summary {
       background: #fef3e7;
@@ -1366,7 +1479,6 @@
       .lightbox-img { max-height: 70vh; }
       .lightbox-caption { font-size: 13px; margin-top: 12px; }
 
-      .sponsors-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
       .footer-grid { grid-template-columns: 1fr; gap: 26px; }
       .toast { bottom: 14px; right: 14px; left: 14px; max-width: none; }
       .modal-body { padding: 20px; }
@@ -1448,7 +1560,6 @@
         <h3>Segurança máxima</h3>
         <p>Monitoramento 24h e motoristas treinados.</p>
       </div>
-     
     </div>
   </section>
 
@@ -1505,6 +1616,73 @@
     </div>
   </section>
 
+  <!-- ========== FEEDBACK (WHATSAPP) ========== -->
+  <section class="section feedback" id="feedback">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-tag">Sua opinião</span>
+        <h2 class="section-title">Compartilhe sua experiência</h2>
+        <p class="section-subtitle">Envie seu feedback direto para o nosso WhatsApp. É rápido e fácil!</p>
+      </div>
+
+      <div class="feedback-layout">
+        <div class="feedback-form-card">
+          <h3>Deixe seu feedback</h3>
+          <form id="feedbackForm">
+            <div class="form-group">
+              <label for="fbNome">Seu nome</label>
+              <input type="text" id="fbNome" placeholder="Nome completo" required>
+            </div>
+
+            <div class="form-group">
+              <label for="fbLocal">Destino / Viagem</label>
+              <input type="text" id="fbLocal" placeholder="Ex.: Petrolândia - Réveillon" required>
+            </div>
+
+            <div class="form-group">
+              <label for="fbMensagem">Sua mensagem</label>
+              <textarea id="fbMensagem" rows="4" placeholder="Conte como foi sua experiência..." maxlength="280" required></textarea>
+              <small class="char-count"><span id="fbCount">0</span>/280</small>
+            </div>
+
+            <div class="form-group">
+              <label for="fbFoto">Foto da viagem</label>
+              <label class="file-upload" for="fbFoto">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span id="fbFileName">Selecionar imagem (JPG/PNG)</span>
+                <input type="file" id="fbFoto" accept="image/*">
+              </label>
+              <div class="foto-preview" id="fbPreview" style="display:none;">
+                <img id="fbPreviewImg" alt="Prévia da foto">
+                <button type="button" class="btn-remove-foto" id="fbRemoveFoto" title="Remover foto">
+                  <i class="fas fa-times"></i>
+                </button>
+              </div>
+              <small style="display:block;margin-top:6px;font-size:11.5px;color:var(--text-light);">
+                A foto será anexada por você na conversa do WhatsApp.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label>Avaliação</label>
+              <div class="star-rating" id="fbStars">
+                <i class="fas fa-star" data-value="1"></i>
+                <i class="fas fa-star" data-value="2"></i>
+                <i class="fas fa-star" data-value="3"></i>
+                <i class="fas fa-star" data-value="4"></i>
+                <i class="fas fa-star" data-value="5"></i>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-whatsapp-feedback" id="fbEnviar">
+              <i class="fab fa-whatsapp"></i> Enviar feedback pelo WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ========== PARCEIROS ========== -->
   <section class="section parceiros" id="parceiros">
     <div class="container">
@@ -1551,10 +1729,9 @@
           <p class="footer-brand-text">Viajar de ônibus nunca foi tão confortável e seguro. Conectamos você aos melhores destinos do Brasil.</p>
           <div class="social-links">
             <a href="https://www.instagram.com/turismoo_ms?gwpx=YXpuMGFsMTNmczk1" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="https://wa.me/558798112-8607" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-    <i class="fab fa-whatsapp"></i>
-</a>
-           
+            <a href="https://wa.me/5587981128607" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <i class="fab fa-whatsapp"></i>
+            </a>
           </div>
         </div>
         <div>
@@ -1671,7 +1848,7 @@
             <i class="fas fa-envelope"></i>
             <div>
               <strong>E-mail</strong>
-              <a href="mariafilhaamada.98@gmail.com">mariafilhaamada.98@gmail.com</a>
+              <a href="mailto:mariafilhaamada.98@gmail.com">mariafilhaamada.98@gmail.com</a>
             </div>
           </li>
           <li>
@@ -1730,7 +1907,6 @@
       </div>
       <div class="modal-body">
         <div class="modal-layout">
-
           <!-- COLUNA ESQUERDA: MAPA -->
           <div>
             <div class="modal-destino-info" id="modalDestinoInfo"></div>
@@ -1781,7 +1957,6 @@
                 <input type="tel" id="telefone" placeholder="(55) 99999-9999" required>
               </div>
 
-              <!-- ===== NOVO: TIPO DE DOCUMENTO ===== -->
               <div class="form-group">
                 <label for="tipoDocumento">Tipo de documento</label>
                 <select id="tipoDocumento" required>
@@ -1826,7 +2001,6 @@
               </button>
             </form>
           </div>
-
         </div>
       </div>
     </div>
@@ -2186,7 +2360,6 @@
     let assentosOcupados = [];
     let precoAssento = 0;
 
-    /* Mostra/oculta o bloco Pix */
     pagamentoSelect.addEventListener('change', () => {
       if (pagamentoSelect.value === 'Pix') {
         pixBox.classList.add('show');
@@ -2195,7 +2368,6 @@
       }
     });
 
-    /* Copiar chave Pix */
     btnCopyPix.addEventListener('click', async () => {
       const chave = pixKey.textContent.trim();
       try {
@@ -2238,7 +2410,6 @@
       modalSummary.style.display = 'none';
       pixBox.classList.remove('show');
       form.reset();
-      // Restaura o campo de documento para o padrão (CPF)
       atualizarCampoDocumento();
       atualizarTotal();
       carregarAssentos(destinoAtual.slug || destinoAtual.id);
@@ -2360,7 +2531,6 @@
     const selectTipoDocumento = document.getElementById('tipoDocumento');
     const labelDocumento = document.getElementById('labelDocumento');
 
-    /* Aplica máscara de CPF: 000.000.000-00 */
     function mascaraCPF(valor) {
       let v = valor.replace(/\D/g, '').slice(0, 11);
       v = v.replace(/(\d{3})(\d)/, '$1.$2');
@@ -2369,7 +2539,6 @@
       return v;
     }
 
-    /* Aplica máscara de RG: 00.000.000-0 (aceita letras, ex.: MG-12.345.678-9) */
     function mascaraRG(valor) {
       let v = valor.replace(/[^0-9A-Za-z]/g, '').toUpperCase().slice(0, 9);
       if (v.length > 8) {
@@ -2382,7 +2551,6 @@
       return v;
     }
 
-    /* Atualiza label, placeholder, maxlength e máscara conforme o tipo */
     function atualizarCampoDocumento() {
       const tipo = selectTipoDocumento.value;
       labelDocumento.textContent = tipo;
@@ -2395,7 +2563,6 @@
         inputDocumento.maxLength = 12;
       }
 
-      // Reaplica a máscara no valor atual (se houver)
       const valorAtual = inputDocumento.value;
       if (valorAtual) {
         inputDocumento.value = tipo === 'CPF' ? mascaraCPF(valorAtual) : mascaraRG(valorAtual);
@@ -2409,7 +2576,6 @@
       e.target.value = tipo === 'CPF' ? mascaraCPF(e.target.value) : mascaraRG(e.target.value);
     });
 
-    // Inicializa com o padrão (CPF)
     atualizarCampoDocumento();
 
     /* ============================================================
@@ -2460,7 +2626,7 @@
         const linhas = assentosSelecionados.map(numero => ({
           nome,
           telefone,
-          cpf: documento,              // mantém a coluna cpf existente
+          cpf: documento,
           tipo_documento: tipoDocumento,
           pagamento,
           destino: String(destinoAtual.slug || destinoAtual.id),
@@ -2523,6 +2689,112 @@
         toast.classList.remove('show');
       }, 4500);
     }
+
+    /* ============================================================
+       FEEDBACK → WHATSAPP
+    ============================================================ */
+    const WHATSAPP_NUMERO = '5587981128607';
+
+    const feedbackForm = document.getElementById('feedbackForm');
+    const fbFotoInput = document.getElementById('fbFoto');
+    const fbFileName = document.getElementById('fbFileName');
+    const fbPreview = document.getElementById('fbPreview');
+    const fbPreviewImg = document.getElementById('fbPreviewImg');
+    const fbRemoveFoto = document.getElementById('fbRemoveFoto');
+    const fbMensagem = document.getElementById('fbMensagem');
+    const fbCount = document.getElementById('fbCount');
+    const fbStars = document.getElementById('fbStars');
+    const fbEnviar = document.getElementById('fbEnviar');
+
+    let fbNota = 5;
+    let fbArquivo = null;
+
+    fbMensagem.addEventListener('input', () => {
+      fbCount.textContent = fbMensagem.value.length;
+    });
+
+    fbStars.querySelectorAll('i').forEach(star => {
+      star.addEventListener('click', () => {
+        fbNota = parseInt(star.dataset.value, 10);
+        fbStars.querySelectorAll('i').forEach(s => {
+          s.classList.toggle('active', parseInt(s.dataset.value, 10) <= fbNota);
+        });
+      });
+    });
+    fbStars.querySelectorAll('i').forEach(s => {
+      s.classList.toggle('active', parseInt(s.dataset.value, 10) <= fbNota);
+    });
+
+    fbFotoInput.addEventListener('change', () => {
+      const file = fbFotoInput.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        mostrarToast('error', 'Arquivo inválido', 'Selecione uma imagem JPG ou PNG.');
+        fbFotoInput.value = '';
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        mostrarToast('error', 'Arquivo grande', 'A imagem deve ter no máximo 5MB.');
+        fbFotoInput.value = '';
+        return;
+      }
+      fbArquivo = file;
+      fbFileName.textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        fbPreviewImg.src = e.target.result;
+        fbPreview.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    fbRemoveFoto.addEventListener('click', () => {
+      fbArquivo = null;
+      fbFotoInput.value = '';
+      fbFileName.textContent = 'Selecionar imagem (JPG/PNG)';
+      fbPreview.style.display = 'none';
+      fbPreviewImg.src = '';
+    });
+
+    feedbackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById('fbNome').value.trim();
+      const local = document.getElementById('fbLocal').value.trim();
+      const mensagem = fbMensagem.value.trim();
+
+      if (!nome || !local || !mensagem) {
+        mostrarToast('error', 'Atenção', 'Preencha nome, destino e mensagem.');
+        return;
+      }
+
+      const estrelas = '⭐'.repeat(fbNota) + '☆'.repeat(5 - fbNota);
+
+      const texto =
+        `*Feedback MS TURISMO*\n\n` +
+        `*Nome:* ${nome}\n` +
+        `*Destino/Viagem:* ${local}\n` +
+        `*Avaliação:* ${estrelas} (${fbNota}/5)\n\n` +
+        `*Mensagem:*\n${mensagem}\n\n` +
+        `_Foto da viagem será anexada na conversa._`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(texto)}`;
+
+      mostrarToast('success', 'Abrindo WhatsApp...', 'Anexe sua foto na conversa e envie.');
+
+      setTimeout(() => {
+        window.open(url, '_blank');
+      }, 600);
+
+      feedbackForm.reset();
+      fbArquivo = null;
+      fbFileName.textContent = 'Selecionar imagem (JPG/PNG)';
+      fbPreview.style.display = 'none';
+      fbPreviewImg.src = '';
+      fbCount.textContent = '0';
+      fbNota = 5;
+      fbStars.querySelectorAll('i').forEach(s => s.classList.add('active'));
+    });
 
     /* ============================================================
        INICIALIZAÇÃO
